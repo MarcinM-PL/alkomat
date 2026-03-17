@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="PL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            background-color: whitesmoke;
+        }
+        div{
+            display: flex;
+            flex-direction: column;
+            width: 250px;
+            margin-top: 70px;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: rgba(128, 128, 128, 0.692);
+            padding: 10px;
+            border: 1px black dashed;
+            box-shadow: 7px 7px 2px;
+            border-radius: 10px 0px 10px 0px;
+            height: 100px;
+        }
+        input{
+            margin-bottom: 20px;
+            border: 2px black solid;
+            height: 30px;
+        }
+        button{
+            border: 2px black solid;
+            height: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <input type="number" step="0.01" min="0" id="promile" placeholder="Ile promili?">
+        <button id="oblicz" onclick="cos()">Sprawdź</button>
+    </div>
+    <script>   
+        function cos(){
+            let promil = document.getElementById('promile').value
+            if(promil >= 0.02){
+                let godziny = 0
+                while(promil >= 0.02){
+                    promil = promil-0.15;
+                    godziny++;
+                }
+                
+                if(promil<0){
+                    promil = 0
+                    alert(`Tyle będziesz czekać godzin: ${godziny}
+                    żebyś miał tyle promili: ${promil}`)
+                }
+                else{
+                    alert(`Tyle będziesz czekać godzin: ${godziny}  
+                żebyś miał tyle promili: ${promil.toFixed(2)}`)
+                }
+            }
+            else if(promil < 0.02){
+                alert(`Jesteś trzeźwy`)
+            }
+        }
+        
+    </script>
+</body>
+</html>
